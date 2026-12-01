@@ -1,52 +1,77 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { getOrderById } from '../../../Redux/Order/ActionCreator';
-import { updataPayment } from '../../../Redux/Payment/ActionCreator';
 import { Alert, AlertTitle } from '@mui/material';
 import Stepper from './Stepper.jsx';
 import OrderItemCard from './OrderItemCard.jsx';
-import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import NavigationBar from '../HomePage/NavigationBar.jsx';
 import Footer from './footer.jsx';
+import { api } from '../../../ApiConfig';
 const PaymentSuccess = () => {
-    const [payment_Id,setPaymentId] = useState();
-    const [referenceId,setReferenceId] = useState();
-    const [paymentStatus,setPaymentStatus] = useState();
     const params = useParams();
     const order_Id = params.orderId;
+    const sessionId = new URLSearchParams(window.location.search).get('session_id');
+    const [paymentStatus, setPaymentStatus] = useState('verifying');
+    const [paymentError, setPaymentError] = useState('');
 
     const dispatch = useDispatch();
     
-    useEffect( () => {
-        const urlParam = new URLSearchParams(window.location.search);
-        //console.log("fghjkl",window.location.search);
-        setPaymentId(urlParam.get("razorpay_payment_linkId"));
-        setPaymentStatus(urlParam.get("razorpay_payment_link_status"));
+    useEffect(() => {
+        let isCurrent = true;
+        if (!sessionId) {
+            setPaymentStatus('failed');
+            setPaymentError('Stripe did not return a checkout session for this order.');
+            return () => {
+                isCurrent = false;
+            };
+        }
 
-    },[])
+        api.post(`/api/payment/verify/${order_Id}`, null, { params: { session_id: sessionId } })
+            .then(() => {
+                if (!isCurrent) return;
+                setPaymentStatus('success');
+                dispatch(getOrderById(order_Id));
+                window.dispatchEvent(new Event('cart-updated'));
+            })
+            .catch((error) => {
+                if (!isCurrent) return;
+                setPaymentError(error.response?.data?.message || error.response?.data?.detail
+                    || 'Stripe could not confirm this payment.');
+                setPaymentStatus('failed');
+            });
 
-    useEffect ( () => {
-        const data = {order_Id,payment_Id}
-        console.log("fgh",data);
-        dispatch(getOrderById(order_Id))
-        dispatch(updataPayment(data))
-    },[order_Id,payment_Id])
+        return () => {
+            isCurrent = false;
+        };
+    }, [dispatch, order_Id, sessionId])
 
     return (
         <div className='px-2 bg-orange-100'>
             <NavigationBar/>
             <div className='flex flex-col justify-center items-center p-3'>
-                <Alert variant='filled' severity='success' sx={{mb:6 , width:"fit-content"}}>
-                    <AlertTitle>Payment Success</AlertTitle>
-                    Congratulation Your Order Get Placed
+                <Alert
+                    variant='filled'
+                    severity={paymentStatus === 'success' ? 'success' : paymentStatus === 'failed' ? 'error' : 'info'}
+                    sx={{ mb: 6, width: "fit-content" }}
+                >
+                    <AlertTitle>
+                        {paymentStatus === 'success' ? 'Stripe test payment successful'
+                            : paymentStatus === 'failed' ? 'Payment not confirmed' : 'Verifying Stripe payment'}
+                    </AlertTitle>
+                    {paymentStatus === 'success'
+                        ? 'Your order is placed. Stripe test mode does not charge real money.'
+                        : paymentStatus === 'failed' ? paymentError : 'Please wait while Stripe confirms your payment.'}
                 </Alert>
-
             </div>
-            <div className='overflow-auto'>
-            <Stepper/>
-            </div>
-            <OrderItemCard/>
+            {paymentStatus === 'success' && (
+                <>
+                    <div className='overflow-auto'>
+                        <Stepper/>
+                    </div>
+                    <OrderItemCard/>
+                </>
+            )}
             <Footer/>
         </div>
        

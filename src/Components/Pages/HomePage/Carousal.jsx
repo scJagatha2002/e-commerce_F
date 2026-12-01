@@ -4,15 +4,22 @@ import 'react-alice-carousel/lib/alice-carousel.css';
 import { CarousalData } from './CarousalData.js';
 
 const Carousel = () => {
-    const items = CarousalData.map((item) => (<img src={item.image} role="presentation" key={item.image} />));
+    const items = CarousalData.map((item) => (
+        <img
+            src={item.image}
+            alt={item.alt}
+            className="block h-64 w-full object-cover object-center md:h-96"
+            key={item.image}
+        />
+    ));
 
     return (
-        <div m-5 className='-z=40'>
+        <div className="relative w-full overflow-hidden">
             <AliceCarousel
             items={items}
             disableButtonsControls
             autoPlay
-            autoPlayInterval={1000}
+            autoPlayInterval={4000}
             infinite
         />
         </div>

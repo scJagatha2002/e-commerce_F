@@ -7,14 +7,14 @@ export const NavigationInfo = {
           {
             name: 'New Arrivals',
             href: '/',
-            imageSrc: 'https://tailwindui.com/img/ecommerce-images/mega-menu-category-01.jpg',
-            imageAlt: 'Models sitting back to back, wearing Basic Tee in black and bone.',
+            imageSrc: 'https://cdn.shopify.com/s/files/1/0681/1041/8059/files/17ec551f-1170-45e3-ae20-38189c484122-Max-Origin.webp?v=1748267057',
+            imageAlt: 'Model wearing a floral midi dress',
           },
           {
             name: 'Basic Tees',
             href: '/',
-            imageSrc: 'https://tailwindui.com/img/ecommerce-images/mega-menu-category-02.jpg',
-            imageAlt: 'Close up of Basic Tee fall bundle with off-white, ochre, olive, and black tees.',
+            imageSrc: 'https://cdn.shopify.com/s/files/1/0681/1041/8059/files/2e23bcf4-7685-46af-8a5a-a71e6e7aa42d-Max-Origin.webp?v=1748264665',
+            imageAlt: "Women's casual top",
           },
         ],
         sections: [
@@ -66,15 +66,15 @@ export const NavigationInfo = {
           {
             name: 'New Arrivals',
             id: '#',
-            imageSrc: 'https://tailwindui.com/img/ecommerce-images/product-page-04-detail-product-shot-01.jpg',
-            imageAlt: 'Drawstring top with elastic loop closure and textured interior padding.',
+            imageSrc: 'https://cdn.shopify.com/s/files/1/0681/1041/8059/files/9160db2e-4fc2-4590-8515-6fea24cf3ed7-Max.webp?v=1747808369',
+            imageAlt: "Men's plus-size French terry sweatshirt",
           },
           {
             name: 'Artwork Tees',
             id: '#',
-            imageSrc: 'https://tailwindui.com/img/ecommerce-images/category-page-02-image-card-06.jpg',
+            imageSrc: 'https://cdn.shopify.com/s/files/1/0681/1041/8059/files/8fe2ffb5-8d9c-4b23-889c-2a4bed5753a4-Max.webp?v=1747812861',
             imageAlt:
-              'Three shirts in gray, white, and blue arranged on table with same line drawing of hands and shapes overlapping on front of shirt.',
+              "Men's French terry sweatshirt",
           },
         ],
         sections: [

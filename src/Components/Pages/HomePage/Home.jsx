@@ -86,11 +86,11 @@ const Home = () => {
       <NavigationBar />
       <Carousal />
       <div className='space-y-10 flex py-20 flex-col px-10'>
-        {Dresses && <ProductListCarousal Product={Dresses} SectionName={"DRESSES"}  />}
-        {WomenTops && <ProductListCarousal Product={WomenTops} SectionName={"WOMEN_TOPS"} />}
-        {MensTops && <ProductListCarousal Product={MensTops} SectionName={"WOMEN_TOPS"} />}
-        {Girls && <ProductListCarousal Product={Girls} SectionName={"WOMEN_TOPS"} />}
-        {Boys && <ProductListCarousal Product={Boys} SectionName={"WOMEN_TOPS"} />}
+        {Dresses && <ProductListCarousal Product={Dresses} SectionName={"DRESSES"} />}
+        {WomenTops && <ProductListCarousal Product={WomenTops} SectionName={"WOMEN'S TOPS"} />}
+        {MensTops && <ProductListCarousal Product={MensTops} SectionName={"MEN'S SHIRTS"} />}
+        {Girls && <ProductListCarousal Product={Girls} SectionName={"GIRLS' CLOTHING"} />}
+        {Boys && <ProductListCarousal Product={Boys} SectionName={"BOYS' CLOTHING"} />}
       </div>
       <Footer />
     </div>

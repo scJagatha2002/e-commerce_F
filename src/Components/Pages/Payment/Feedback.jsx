@@ -4,13 +4,15 @@ import Rating from '@mui/material/Rating';
 import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
-import { useParams } from 'react-router-dom';
-import { useNavigate } from 'react-router-dom';
+import Alert from '@mui/material/Alert';
+import { useNavigate, useParams } from 'react-router-dom';
+import { api } from '../../../ApiConfig';
 
 export default function Feedback() {
-  const [value, setValue] = React.useState(2);
-  console.log(value);
-  const jwt = localStorage.getItem("jwt");
+  const [value, setValue] = React.useState(0);
+  const [review, setReview] = React.useState('');
+  const [error, setError] = React.useState('');
+  const [submitting, setSubmitting] = React.useState(false);
   const params = useParams();
   const id = params.id;
   const navigate = useNavigate();
@@ -18,7 +20,12 @@ export default function Feedback() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-  
+    setError('');
+    if (!value || !review.trim()) {
+      setError('Choose a rating and enter a review before submitting.');
+      return;
+    }
+
     const requestData = {
       rating: value,
       productId: id,
@@ -26,76 +33,51 @@ export default function Feedback() {
   
     const requestData1 = {
       productId: id,
-      review: document.getElementById("outlined-multiline-static").value,
+      review: review.trim(),
     };
-  
+
     try {
-      const responseRating = await fetch('http://localhost:5454/api/rating/post', {
-        method: 'POST',
-        headers: {
-          "Authorization": `Bearer ${jwt}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(requestData),
-      });
-  
-      // Assuming the response doesn't need to be used immediately
-      // If needed, handle the response data here
-      
-      const responseReview = await fetch('http://localhost:5454/api/review/post', {
-        method: 'POST',
-        headers: {
-          "Authorization": `Bearer ${jwt}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(requestData1),
-      });
-  
-      const data = await responseReview.json();
-      console.log("Review post response:", data);
+      setSubmitting(true);
+      await api.post('/api/rating/post', requestData);
+      await api.post('/api/review/post', requestData1);
       navigate(-1);
     } catch (error) {
-      // Handle any errors that might occur during the fetch requests
-      console.error("Error:", error);
+      const responseMessage = error.response?.data?.message || error.response?.data?.detail;
+      setError(responseMessage || (error.response?.status === 403
+        ? 'You can only review products you have ordered.'
+        : 'Unable to submit your review. Please try again.'));
+    } finally {
+      setSubmitting(false);
     }
   };
   
 
   return (
     <div>
-      <form>
-      <Box
-        sx={{
-          '& > legend': { mt: 2 },
-        }}
-      >
-        <Typography component="legend">Controlled</Typography>
-        <Rating
-          name="simple-controlled"
-          value={value}
-          onChange={(event, newValue) => {
-            setValue(newValue);
-          }}
-        />
-      </Box>
-      <Box
-        component="form"
-        sx={{
-          '& .MuiTextField-root': { m: 1, width: '25ch' },
-        }}
-        noValidate
-        autoComplete="off"
-      >
+      <form onSubmit={handleSubmit}>
+        <Box sx={{ '& > legend': { mt: 2 } }}>
+          <Typography component="legend">Rate this product</Typography>
+          <Rating
+            name="product-rating"
+            value={value}
+            onChange={(event, newValue) => setValue(newValue || 0)}
+          />
+        </Box>
         <TextField
-          id="outlined-multiline-static"
-          label="Multiline"
+          id="product-review"
+          label="Your review"
           multiline
           rows={4}
-          defaultValue="Default Value"
-          
+          value={review}
+          onChange={(event) => setReview(event.target.value)}
+          fullWidth
+          margin="normal"
+          required
         />
-      </Box>
-      <Button variant="contained" onClick={handleSubmit}>Submit</Button>
+        {error && <Alert severity="error" className="mb-3">{error}</Alert>}
+        <Button type="submit" variant="contained" disabled={submitting}>
+          {submitting ? 'Submitting...' : 'Submit'}
+        </Button>
       </form>
     </div>
 

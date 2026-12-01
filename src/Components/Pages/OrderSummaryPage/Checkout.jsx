@@ -1,5 +1,6 @@
 import React from 'react';
 import Button from '@mui/material/Button';
+import Alert from '@mui/material/Alert';
 import { useDispatch, useSelector } from 'react-redux';
 import { api } from '../../../ApiConfig';
 import { useEffect,useState } from 'react';
@@ -9,6 +10,7 @@ import { createPayment } from '../../../Redux/Payment/ActionCreator';
 const Checkout = () => {
     const [cartData, setCartData] = useState(null);
     const [orderData, setOrderData] = useState(null);
+    const [paymentError, setPaymentError] = useState('');
     let Discount = 0;
     let TotalProductDiscountPrice = 0;
     let DeliveryCharge = 0;
@@ -90,8 +92,14 @@ const Checkout = () => {
         }
     });
     console.log(orderId);
-    const handleBuy = () => {
-        dispatch(createPayment(orderId));
+    const handleBuy = async () => {
+        setPaymentError('');
+        try {
+            await dispatch(createPayment(orderId));
+        } catch (error) {
+            setPaymentError(error.response?.data?.message || error.response?.data?.detail
+                || 'Unable to start Stripe Checkout. Check the backend configuration and try again.');
+        }
     }
     
     return (
@@ -103,7 +111,11 @@ const Checkout = () => {
                 <p className='flex justify-between p-2'><span>Delivery Charge</span><span>₹{DeliveryCharge}</span></p>
             </div>
             <h2 className=' p-5  flex justify-between w-full'><span>Total</span><span>₹{TotalProductPrice - Discount + DeliveryCharge}</span></h2>
-            <a ><Button variant="contained" size="medium" color="secondary" onClick={() => handleBuy()}>Proceed To Buy</Button></a>
+            <Button variant="contained" size="medium" color="secondary" onClick={handleBuy} disabled={!orderId}>
+                Pay with Stripe
+            </Button>
+            <p className="mt-3 text-sm text-gray-200">Stripe test mode: use a Stripe test card. No real charge will be made.</p>
+            {paymentError && <Alert severity="error" className="mt-3">{paymentError}</Alert>}
         </div>
     )
 }

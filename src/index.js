@@ -18,6 +18,7 @@ import PaymentSuccess from './Components/Pages/Payment/PaymentSuccess.jsx';
 import { Provider } from 'react-redux';
 import store from './Redux/Store.js';
 import ModelFeedback from './Components/Pages/Payment/ModelFeedback.jsx'
+import RequireAdmin from './Components/Authentication/RequireAdmin.jsx';
 import Admin from './Components_Admin/Dashboard/Admin.jsx';
 import ProductUpdate from './Components_Admin/Dashboard/ProductUpdate.jsx';
 import ProductDetail from './Components_Admin/Dashboard/ProductDetail.jsx';
@@ -42,9 +43,9 @@ root.render(
           <Route path='feedback/:id' element={<ModelFeedback/>}/>
           <Route path='signup' element={<ModelSignup/>}/>
           <Route path='payments/:orderId' element={<PaymentSuccess/>}/>
-          <Route path='admin' element={<Admin/>}/>
-          <Route path='admin/productUpdate/:id' element={<ProductUpdate/>}/>
-          <Route path='admin/productDetail/:id' element={<ProductDetail/>}/>
+          <Route path='admin' element={<RequireAdmin><Admin/></RequireAdmin>}/>
+          <Route path='admin/productUpdate/:id' element={<RequireAdmin><ProductUpdate/></RequireAdmin>}/>
+          <Route path='admin/productDetail/:id' element={<RequireAdmin><ProductDetail/></RequireAdmin>}/>
         </Route>
       </Routes>
     </BrowserRouter>

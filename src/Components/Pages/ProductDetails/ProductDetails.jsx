@@ -1,25 +1,18 @@
 
 import React, { useEffect } from 'react';
 import { useState } from 'react';
-import { StarIcon } from '@heroicons/react/20/solid';
+import Rating from '@mui/material/Rating';
 import { RadioGroup } from '@headlessui/react';
 import ReviewRatingCard from './ReviewRatingCard';
 import CarousalCard from './CarousalCard';
-import Dresses from '../../../Data/Dresses.js';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useParams } from 'react-router-dom';
-import { getProductByCategory } from '../../../Redux/Product/ActionCreator.js';
 import { useDispatch, useSelector } from 'react-redux';
 import { getProductById } from '../../../Redux/Product/ActionCreator.js';
-import { findUserCart } from '../../../Redux/Cart/ActionCreator.js';
 import { addUserCart } from '../../../Redux/Cart/ActionCreator.js';
 import { api } from '../../../ApiConfig.js';
 
 
-
-
-
-const reviews = { href: '#', average: 4, totalCount: 117 }
 
 function classNames(...classes) {
     return classes.filter(Boolean).join(' ')
@@ -36,7 +29,8 @@ export default function ProductDetails() {
     const { auth } = useSelector(store => store);
     const navigate = useNavigate();
     const [data, setData] = useState();
-    const [review, setReview] = useState();
+    const [review, setReview] = useState([]);
+    const [ratings, setRatings] = useState([]);
 
 
 
@@ -68,14 +62,14 @@ export default function ProductDetails() {
 
     const fetchReview = async () => {
         try {
-            const response = await api.get(`/api/review/get/${id}`);
-
-            setReview(response.data);
-
-
-
+            const [reviewResponse, ratingResponse] = await Promise.all([
+                api.get(`/api/review/get/${id}`),
+                api.get(`/api/rating/get/${id}`)
+            ]);
+            setReview(reviewResponse.data);
+            setRatings(ratingResponse.data);
         } catch (error) {
-            console.error('Error fetching cart data:', error);
+            console.error('Error fetching product reviews and ratings:', error);
         }
     };
 
@@ -108,6 +102,9 @@ export default function ProductDetails() {
         await dispatch(addUserCart(id, data));
     }
 
+    const averageRating = ratings.length
+        ? ratings.reduce((total, item) => total + item.rating, 0) / ratings.length
+        : 0;
 
     return (
         <div>
@@ -156,21 +153,15 @@ export default function ProductDetails() {
                             <div className="mt-6">
                                 <h3 className="sr-only">Reviews</h3>
                                 <div className="flex items-center">
-                                    <div className="flex items-center ">
-                                        {[0, 1, 2, 3, 4].map((rating) => (
-                                            <StarIcon
-                                                key={rating}
-                                                className={classNames(
-                                                    reviews.average > rating ? 'text-orange-300' : 'text-gray-300',
-                                                    'h-5 w-5 flex-shrink-0'
-                                                )}
-                                                aria-hidden="true"
-                                            />
-                                        ))}
+                                    <div className="flex items-center">
+                                        <Rating value={averageRating} precision={0.1} readOnly size="small" />
                                     </div>
-                                    <p className="sr-only">{reviews.average} out of 5 stars</p>
-                                    <a href={reviews.href} className="ml-3 text-sm font-medium text-indigo-600 hover:text-indigo-500">
-                                        {reviews.totalCount} reviews
+                                    <p className="sr-only">{averageRating.toFixed(1)} out of 5 stars</p>
+                                    <a href="#reviews" className="ml-3 text-sm font-medium text-indigo-600 hover:text-indigo-500">
+                                        {ratings.length
+                                            ? `${averageRating.toFixed(1)} (${ratings.length} ratings)`
+                                            : 'No ratings yet'}
+                                        {' · '}{review.length} reviews
                                     </a>
                                 </div>
                             </div>
@@ -237,11 +228,19 @@ export default function ProductDetails() {
                 </section>
 
                 {/*Reviews And Ratings*/}
-                <div className='flex items-center  m-4'>
+                <div id="reviews" className='flex items-center m-4'>
                     <div className='m-10 w-full'>
                         <h2 className='text-left text-lg text-black font-semibold'>Ratings And Review</h2>
                         <div className='flex flex-rows m-5 overflow-auto'>
-                            {review?.map((item) => (<ReviewRatingCard review={item} id={id} />))}
+                            {review.length
+                                ? review.map((item) => (
+                                    <ReviewRatingCard
+                                        key={item.id}
+                                        review={item}
+                                        rating={ratings.find((rating) => rating.user?.id === item.user?.id)?.rating}
+                                    />
+                                ))
+                                : <p className="text-left text-gray-700">No reviews yet. After placing an order, visit My Orders to leave a review.</p>}
                         </div>
                     </div>
                 </div>
