@@ -91,7 +91,7 @@ export default function Products() {
   const Sort = URLParams.get("sort");
   const Page_no = URLParams.get("page_no") || 1;
   const page_size = URLParams.get("paage_size");
-  const originalURL = `http://localhost:3000/product/${params.levelOne}/${params.levelTwo}/${params.levelThree}`;
+  const originalURL = `/product/${params.levelOne}/${params.levelTwo}/${params.levelThree}`;
   console.log("gh",originalURL);
 
   

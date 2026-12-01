@@ -1,13 +1,22 @@
 import axios from "axios";
 
-const Base_Url = "http://localhost:5454";
-
-const jwt = localStorage.getItem("jwt");
+export const API_BASE_URL = (
+    process.env.REACT_APP_API_URL || "http://localhost:5454"
+).replace(/\/+$/, "");
 
 export const api = axios.create({
-    baseURL: Base_Url,  // Specify the base URL here
+    baseURL: API_BASE_URL,
     headers: {
-        "Authorization": `Bearer ${jwt}`,
         "Content-Type": "application/json"
     }
+});
+
+api.interceptors.request.use((config) => {
+    const jwt = localStorage.getItem("jwt");
+    if (jwt) {
+        config.headers.Authorization = `Bearer ${jwt}`;
+    } else {
+        delete config.headers.Authorization;
+    }
+    return config;
 });

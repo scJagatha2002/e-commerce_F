@@ -15,6 +15,7 @@
 
 
 import React, {useState} from 'react';
+import { API_BASE_URL } from '../../../ApiConfig';
 
 
 export default function Example() {
@@ -27,7 +28,7 @@ export default function Example() {
 
     const accessToken = localStorage.getItem("jwt"); 
     const fetchData = (value) => {
-        fetch('http://localhost:5454/api/product/Allproduct',{
+        fetch(`${API_BASE_URL}/api/product/Allproduct`,{
           headers: {
             Authorization: `Bearer ${accessToken}`
           }
@@ -72,7 +73,7 @@ export default function Example() {
         </div>
         <div className="options w-56 cm:w-96">
         {results.map((result) => (            
-            <a href={`http://localhost:3000/productdetails/${result.id}`}>{result.title}</a>)
+            <a href={`/productdetails/${result.id}`}>{result.title}</a>)
             )}
         </div>
         

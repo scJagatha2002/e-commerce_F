@@ -3,7 +3,7 @@ import React from "react";
 const CarousalCard = (props) => {
     console.log("vai",props.Id);
     return (
-        <a href={`http://localhost:3000/productdetails/${props.Id}`}>
+        <a href={`/productdetails/${props.Id}`}>
             <div className='flex flex-col items-center bg-gray-700 rounded-lg shadow-md overflow-hidden lg:w-[13rem] h-[18rem] md:w-[12rem] sm:w-[10rem] xl:w-[15rem] border'>
 
 

@@ -49,7 +49,7 @@ const Products = () => {
         searchParams.set("page_no", value); // Update the page number parameter
         const query = searchParams.toString();
         navigate({ search: `?${query}` });
-        //href={`http://localhost:3000/admin/productDetail/${item?.id}`}>
+        //href={`/admin/productDetail/${item?.id}`}>
     }
 
     const DeleteData = async (id) => {
@@ -89,14 +89,14 @@ const Products = () => {
                         <p className="p-1">ID:{item.id}</p>
                     </div>
                     <div className="w-32 m-2">
-                        <a href={`http://localhost:3000/admin/productDetail/${item?.id}`}>
+                        <a href={`/admin/productDetail/${item?.id}`}>
                             <Button variant="contained" color="success">
                                 View
                             </Button>
                         </a>
                     </div>
                     <div className="w-32 m-2">
-                        <a href={`http://localhost:3000/admin/productUpdate/${item?.id}`}>
+                        <a href={`/admin/productUpdate/${item?.id}`}>
                             <Button variant="contained" color="primary">
                                 Update
                             </Button>

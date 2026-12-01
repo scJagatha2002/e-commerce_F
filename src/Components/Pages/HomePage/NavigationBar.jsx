@@ -22,13 +22,13 @@ const navigation = {
       featured: [
         {
           name: 'New Arrivals',
-          href: 'http://localhost:3000/product',
+          href: '/product',
           imageSrc: 'https://cdn.shopify.com/s/files/1/0681/1041/8059/files/17ec551f-1170-45e3-ae20-38189c484122-Max-Origin.webp?v=1748267057',
           imageAlt: 'Model wearing a floral midi dress',
         },
         {
           name: 'Basic Tees',
-          href: 'http://localhost:3000/product',
+          href: '/product',
           imageSrc: 'https://cdn.shopify.com/s/files/1/0681/1041/8059/files/2e23bcf4-7685-46af-8a5a-a71e6e7aa42d-Max-Origin.webp?v=1748264665',
           imageAlt: "Women's casual top",
         },
@@ -71,13 +71,13 @@ const navigation = {
       featured: [
         {
           name: 'New Arrivals',
-          href: 'http://localhost:3000/product',
+          href: '/product',
           imageSrc: 'https://cdn.shopify.com/s/files/1/0681/1041/8059/files/9160db2e-4fc2-4590-8515-6fea24cf3ed7-Max.webp?v=1747808369',
           imageAlt: "Men's plus-size French terry sweatshirt",
         },
         {
           name: 'Artwork Tees',
-          href: 'http://localhost:3000/product',
+          href: '/product',
           imageSrc: 'https://cdn.shopify.com/s/files/1/0681/1041/8059/files/8fe2ffb5-8d9c-4b23-889c-2a4bed5753a4-Max.webp?v=1747812861',
           imageAlt:
             "Men's French terry sweatshirt",
@@ -117,13 +117,13 @@ const navigation = {
       featured: [
         {
           name: 'New Arrivals',
-          href: 'http://localhost:3000/product',
+          href: '/product',
           imageSrc: 'https://m.media-amazon.com/images/I/91gWmETKIJL._UX679_.jpg',
           imageAlt: 'A girl posing by wearing a violet and white floral dress',
         },
         {
           name: 'New Arrivals',
-          href: 'http://localhost:3000/product',
+          href: '/product',
           imageSrc: 'https://m.media-amazon.com/images/I/619BKyz94DL._UY879_.jpg',
           imageAlt: 'A boy wearing a Qiddo Sports Halfsleeves Round Neck',
         },
@@ -290,7 +290,7 @@ export default function NavigationBar() {
                             >
                               {section.items.map((item) => (
                                 <li key={item.name} className="flow-root">
-                                  <a href={`http://localhost:3000/product/${category.id}/${section.id}/${item.name}`} className="-m-2 block p-2 text-gray-500">
+                                  <a href={`/product/${category.id}/${section.id}/${item.name}`} className="-m-2 block p-2 text-gray-500">
                                     {item.name}
                                   </a>
                                 </li>
@@ -342,7 +342,7 @@ export default function NavigationBar() {
               {/* Logo */}
               <div className="ml-4 flex lg:ml-0">
 
-                <a href="http://localhost:3000/"><HomeIcon /></a>
+                <a href="/"><HomeIcon /></a>
 
               </div>
 
@@ -409,7 +409,7 @@ export default function NavigationBar() {
                                           >
                                             {section.items.map((item) => (
                                               <li key={item.name} className="flex">
-                                                <a href={`http://localhost:3000/product/${category.id}/${section.id}/${item.name}`} className="hover:text-gray-800">
+                                                <a href={`/product/${category.id}/${section.id}/${item.name}`} className="hover:text-gray-800">
                                                   {item.name}
                                                 </a>
                                               </li>
@@ -459,7 +459,7 @@ export default function NavigationBar() {
                     <div className="options w-24">
                       
                       <span className="h-6 w-px bg-gray-200" aria-hidden="true" />
-                      <a href="http://localhost:3000/orders" className="text-sm font-medium text-gray-700 hover:text-gray-800 w-full">
+                      <a href="/orders" className="text-sm font-medium text-gray-700 hover:text-gray-800 w-full">
                         <div>My Orders</div>
                       </a>
                       <span className="h-6 w-px bg-gray-200" aria-hidden="true" />
@@ -469,7 +469,7 @@ export default function NavigationBar() {
                     </div>
                   </div>
                 ) : (
-                  <a href="http://localhost:3000/login" className="text-sm font-medium text-gray-700 hover:text-gray-800 w-24">
+                  <a href="/login" className="text-sm font-medium text-gray-700 hover:text-gray-800 w-24">
                     <div>SignIn</div>
                   </a>
                 )}
@@ -483,7 +483,7 @@ export default function NavigationBar() {
 
                 {/* Cart */}
                 <div className="ml-4 flow-root lg:ml-6">
-                  <a href={`http://localhost:3000/cart/${auth.users?.id}`} className="group -m-2 flex items-center p-2">
+                  <a href={`/cart/${auth.users?.id}`} className="group -m-2 flex items-center p-2">
                     <ShoppingBagIcon
                       className="h-6 w-6 flex-shrink-0 text-gray-400 group-hover:text-gray-500"
                       aria-hidden="true"

@@ -63,7 +63,7 @@ const Checkout = () => {
                 <p className='flex justify-between p-2'><span>Delivery Charge</span><span>₹{DeliveryCharge}</span></p>
             </div>
             <h2 className=' p-5  flex justify-between w-full'><span>Total</span><span>₹{TotalProductPrice - Discount + DeliveryCharge}</span></h2>
-            <a href="http://localhost:3000/delivery"><Button variant="contained" size="medium" color="secondary">Proceed To Buy</Button></a>
+            <a href="/delivery"><Button variant="contained" size="medium" color="secondary">Proceed To Buy</Button></a>
         </div>
     )
 }

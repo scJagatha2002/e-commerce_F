@@ -64,7 +64,7 @@ const SignUp = () => {
 
         const fetchData = async (email, jwt) => {
           try {
-            const response = await axios.get(`http://localhost:5454/api/users/email/${email}`, {
+            const response = await axios.get(`/api/users/email/${email}`, {
               headers: {
                 'Authorization': `Bearer ${jwt}`,
                 'Content-Type': 'application/json',

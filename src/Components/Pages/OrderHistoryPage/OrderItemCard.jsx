@@ -16,7 +16,7 @@ const CartItemCard = (props) => {
   return (
     <div>
       {props.order?.orderList?.map((item) => (
-        <a href={`http://localhost:3000/track/${item.id}/${orderId}`} key={item.id}>
+        <a href={`/track/${item.id}/${orderId}`} key={item.id}>
           <div className='border cm:m-4 shadow-2xl cm:w-full h-auto bg-gray-700 rounded-xl w-[20rem]'>
             <div className='w-[10rem] cm:h-[12rem] m-10 flex cm:flex-row flex-col'>
               <img className="object-cover object-center w-full h-full rounded-lg" src={item.product.image_URL} />

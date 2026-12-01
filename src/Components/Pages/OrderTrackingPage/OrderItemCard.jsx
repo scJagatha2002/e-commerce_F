@@ -44,7 +44,7 @@ const CartItemCard = () => {
       </div>
       <div className='basis-1/2 flex justify-center'>
         <div className='cm:my-24'>
-          <a className='text-amber-600 space-x-3' href={`http://localhost:3000/feedback/${orderItem?.product?.id}`}>
+          <a className='text-amber-600 space-x-3' href={`/feedback/${orderItem?.product?.id}`}>
             <StarIcon />Review And Ratings
           </a>
         </div>

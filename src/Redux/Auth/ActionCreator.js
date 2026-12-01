@@ -3,11 +3,7 @@ import { REGISTER_REQUEST, REGISTER_FAILURE, REGISTER_SUCCESS } from "./ActionTy
 import { LOGIN_REQUEST,LOGIN_SUCCESS,LOGIN_FAILURE } from "./ActionType";
 import { USER_REQUEST,USER_SUCCESS,USER_FAILURE } from "./ActionType";
 import {LOGOUT} from './ActionType';
-import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
-
-const token = localStorage.getItem("jwt");
-const navigate = useNavigate
+import { api } from '../../ApiConfig';
 
 
 const registerRequest = () => ({
@@ -30,7 +26,7 @@ export const registerUser = (UserData) => {
     return async function (dispatch) {
         dispatch(registerRequest());
         try {
-            const response = await axios.post('http://localhost:5454/auth/signup',UserData);
+            const response = await api.post('/auth/signup', UserData);
             const user = response.data;
             if (user.jwt) {
                 localStorage.setItem("jwt",user.jwt);
@@ -67,7 +63,7 @@ export const loginUser = (UserData) => {
     return async function (dispatch) {
         dispatch(loginRequest());
         try {
-            const response = await axios.post('http://localhost:5454/auth/login',UserData);
+            const response = await api.post('/auth/login', UserData);
             const user = response.data;
             if (user.jwt) {
                 localStorage.setItem("jwt",user.jwt);
@@ -100,11 +96,7 @@ export const User = () => {
     return async function (dispatch) {
         dispatch(userRequest());
         try {
-            const response =  await axios.get('http://localhost:5454/api/users/profile',{
-                headers:{
-                    "Authorization" : `Bearer ${token}`
-                }
-            });
+            const response = await api.get('/api/users/profile');
             const user = response.data;
             dispatch(userSuccess(user))
             console.log(response.data);

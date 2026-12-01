@@ -40,38 +40,27 @@ const Login = () => {
       alert("Please fill in all required fields.");
       return;
     }
-    fetch('http://localhost:5454/auth/login', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(requestData),
-    })
-      .then((response) => response.json())
-      .then((data) => {
+    api.post('/auth/login', requestData)
+      .then(({ data }) => {
         console.log(data);
         if (data.jwt == null) {
           alert("Wrong Credentials");
         }
         else {
+          localStorage.setItem("jwt", data.jwt);
           //navigate(-1);
-          fetch(`http://localhost:5454/api/users/email/${requestData.email}` , {
-            method: 'GET',
-            headers: {
-              "Authorization": `Bearer ${jwt}`,
-              'Content-Type': 'application/json',
-            },
+          api.get(`/api/users/email/${encodeURIComponent(requestData.email)}`, {
+            headers: { Authorization: `Bearer ${data.jwt}` }
           })
-          .then((response) => response.json())
-          .then((data) => {
-            console.log(data.role);
-            if(data.role === 'Admin' ){
+          .then(({ data: profile }) => {
+            console.log(profile.role);
+            if(profile.role === 'Admin' ){
               navigate('/admin'); 
             }
             else{
               navigate('/');
             }
-          })
+          });
         }
       });
 
@@ -110,7 +99,7 @@ const Login = () => {
 
         <p class="mt-10 text-center text-sm text-gray-500">
           Not a member?
-          <a href="http://localhost:3000/signup" class="font-semibold leading-6 text-indigo-600 hover:text-indigo-500">SignUp</a>
+          <a href="/signup" class="font-semibold leading-6 text-indigo-600 hover:text-indigo-500">SignUp</a>
         </p>
       </div>
     </div>

@@ -8,7 +8,7 @@ import { getProductById } from '../../../Redux/Product/ActionCreator';
 const ProductCard = (props) => {
   
     return (
-        <a href={`http://localhost:3000/productdetails/${props.Dresses.id}`}>
+        <a href={`/productdetails/${props.Dresses.id}`}>
 
             <div className='cursor-pointer flex flex-col items-center bg-gray-700 rounded-lg shadow-md overflow-hidden w-[12rem] h-[23rem] m-5 border animation' id='animation'>
 

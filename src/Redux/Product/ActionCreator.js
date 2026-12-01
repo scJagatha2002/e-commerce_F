@@ -58,7 +58,7 @@ export const getProductByCategory = (params) => {
         dispatch(product_category_request());
         
         try {
-            const { data } = await api.get(`http://localhost:5454/api/product/products?category=${category}&colors=${colors}&size=${size}&min_discount=${min_discount}&sort=${sort}&stock=${stock}&page_no=${paage_no}&paage_size=${page_size}`);
+            const { data } = await api.get(`/api/product/products?category=${category}&colors=${colors}&size=${size}&min_discount=${min_discount}&sort=${sort}&stock=${stock}&page_no=${paage_no}&paage_size=${page_size}`);
             if(data)
             {
                 console.log("enter");
